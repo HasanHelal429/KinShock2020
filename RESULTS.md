@@ -5734,3 +5734,12 @@ it still forms the false shock. **Ablation-Debye resolution is excluded at the w
 standard**, as RESULTS 2026-11-16 predicted from dz0379 (0.62 λ_D,ab, forms) and the clean
 47 keV runs, which have identical λ_D ratios. The discriminator remains ε_ab, through the
 beam-front ion-acoustic mechanism (FALSE_SHOCK_AUDIT tests A and B).
+
+## 2026-12-02 — Quasi-1D 470 eV (q2_470eV_nx128): NO false shock, so it is a 1D artifact
+
+User verdict: `q2_470eV_nx128` (2D x–z, 1.04 µm ≈ 3 mode wavelengths wide, periodic along B₀,
+otherwise the 1D production run, to t·ω_ci0 = 0.6, 4 GPUs) shows no false shock. The 8-cell
+twin forms it exactly as in 1D. The beam-front ion-acoustic mode (tests A and B) builds the
+non-detaching cliff only when 1D confines it to k ∥ z. Details are in
+`runs/F_phase/FALSE_SHOCK_AUDIT.md` (Resolution) and `runs/Q_phase/README.md` (Outcome, open
+checks: nx 256 width convergence, a run to t·ω_ci0 ≈ 2).

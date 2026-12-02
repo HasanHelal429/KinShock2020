@@ -257,3 +257,19 @@ oblique and k‖B allowed) is the real test.
 2 n0, 0.202 upstream; the finest grid in the repo) **still forms the false shock** (seen to
 t·ω_ci0 ≈ 0.84). Together with dz0379 (0.62 λ_D,ab) and the clean 47 keV runs at identical λ_D
 ratios, ablation-Debye resolution is excluded at the workbook's own standard.
+
+### Resolution (2026-12-02): quasi-1D removes it, so it is a 1D artifact
+
+User verdict: `q2_470eV_nx128` (2D x–z, 128 cells = 1.04 µm wide, periodic along B₀, otherwise
+identical to the 1D production run) shows **no false shock** to t·ω_ci0 = 0.6. Its 8-cell
+twin, narrower than the ~340 nm mode, forms it exactly as in 1D (2026-11-22). So:
+- **Mechanism (tests A and B) stands.** The leading edge of the fast-ion beam is ion-acoustic
+  unstable at low ε (v_beam/v_te ≈ 4.9 against 3.0), and that is what drives the feature.
+- **The cliff is 1D-only.** Confining k ∥ z lets that mode saturate into the non-detaching
+  structure. With oblique or k‖B wave vectors available it does not.
+- **It is not resolution.** Upstream Debye, ablation Debye at 0.33, and timestep were all
+  excluded, as were numerical heating (test B) and upstream temperature (T100).
+
+Consequence: for 470 eV at real c the faithful geometry is at least quasi-1D. A 1D run at low ε
+is not trustworthy past the false-shock onset. The 1D ε ladder runs (≥ 15 keV) remain clean.
+See `runs/Q_phase/README.md` for the open checks (width convergence, a longer run).

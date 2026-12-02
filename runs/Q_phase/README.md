@@ -35,10 +35,26 @@ Launch (from the main checkout, after it has these files):
 | run | status | false shock (by eye) |
 |---|---|---|
 | `q2_470eV_nx8` | done 2026-11-21 (job 61674036, 16 h 44 m, 0.016 s/step) | **false shock forms, equivalent to 1D** (user, 2026-11-22). Validates the 2D deck: injected/initial macroparticle weight 0.500, as in 1D |
-| `q2_470eV_nx128` | done 2026-11-27 (chain 61727835–36, 4 GPUs; seg 1 47.8 h at 0.054 s/step, seg 2 15.0 h at 0.016 s/step); movies `media/Q_phase/q2_470eV_nx128/` (151 dumps, to t·ω_ci0 0.6) | awaiting the user's verdict |
+| `q2_470eV_nx128` | done 2026-11-27 (chain 61727835–36, 4 GPUs; seg 1 47.8 h at 0.054 s/step, seg 2 15.0 h at 0.016 s/step); movies `media/Q_phase/q2_470eV_nx128/` (151 dumps, to t·ω_ci0 0.6) | **NO false shock** (user, 2026-12-02) |
 
 **Bugs found by the nx8 check (all fixed).**
 1. 2D `target_injector.lo/hi` need one value per dimension (4560961).
 2. AMReX applies only the FIRST value of a multi-valued `amr.max_grid_size`, which gave 4472 8×8
    boxes at 1.4 s/step. The fix is per-direction `max_grid_size_x/_y` (a971e5a).
 3. The `kinshock.io` field reader assumed 1D. It now averages 2D fields over x (e7b1cb5).
+
+## Outcome (2026-12-02): the false shock is a 1D artifact
+
+`q2_470eV_nx128` (128 cells = 1.04 µm ≈ 3 mode wavelengths wide) does **not** form the false
+shock to t·ω_ci0 = 0.6. Its nx8 twin (65 nm wide, narrower than the ~340 nm beam-front
+ion-acoustic mode) forms it exactly as in 1D. Physics, numerics, grid, ppc and clock are
+identical; only the transverse width differs. So the mechanism found in tests A and B
+(`runs/F_phase/FALSE_SHOCK_AUDIT.md`) is real, but its growth into the non-detaching cliff
+needs 1D. A 1D run forces the beam-front ion-acoustic mode to propagate along the flow (k ∥ z).
+Once it can go oblique, or have k along B, it does not build the cliff.
+
+Open, before treating quasi-1D as the 470 eV production geometry:
+1. Width convergence: nx 256 (2.1 µm) should also be clean.
+2. Length: run to t·ω_ci0 ≈ 2, as the 1D production runs do, to see the shock itself form.
+3. Whether the paper-relevant observables (compression, reflected ions, B pile-up) match the
+   47 keV / PSC-matched runs.
